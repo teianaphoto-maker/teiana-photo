@@ -179,7 +179,7 @@
   function renderCat(id) {
     const all = id === 'all';
     const list = all ? SESSIONS : SESSIONS.filter(s => s.id === id);
-    if (!list.length) return renderCat('all');
+    if (!list.length) return renderCat(SESSIONS[0].id);
     $$('.tab', tabsEl).forEach(t => t.setAttribute('aria-selected', t.dataset.cat === id));
     const s0 = list[0];
     catHead.innerHTML = all
@@ -198,14 +198,14 @@
     else if (all && location.hash && history.replaceState) history.replaceState(null, '', location.pathname);
   }
   if (tabsEl && offersEl) {
-    tabsEl.innerHTML = [{ id: 'all', name: 'All', count: SESSIONS.length + ' sessions', img: 'images/brand/beach-golden-hour.jpg', pos: '50% 40%' }]
-      .concat(SESSIONS.map(s => ({ id: s.id, name: s.name, count: s.duration, img: s.tab ? s.tab.src : s.images[0], pos: s.tab ? s.tab.pos : '50% 20%' })))
+    // "All" tab removed at her request (13 Dec) — page opens on the first session
+    tabsEl.innerHTML = (SESSIONS.map(s => ({ id: s.id, name: s.name, count: s.duration, img: s.tab ? s.tab.src : s.images[0], pos: s.tab ? s.tab.pos : '50% 20%' })))
       .map(t => `<button class="tab" type="button" role="tab" data-cat="${t.id}" aria-selected="false">
           <span class="bg" aria-hidden="true"><img src="${t.img}" alt="" loading="lazy" style="object-position:${t.pos}"></span>
           <span><h3>${esc(t.name)}</h3><small>${esc(t.count)}</small></span>
           <span class="ico">${SICON[t.id] || ''}</span></button>`).join('');
     tabsEl.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) renderCat(t.dataset.cat); });
-    renderCat((location.hash || '#all').slice(1));
+    renderCat((location.hash || '#' + SESSIONS[0].id).slice(1));
   }
 
   // Pop-up with the full session details
