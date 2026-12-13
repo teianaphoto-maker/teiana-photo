@@ -148,6 +148,16 @@
   const SESSIONS = C.SESSIONS || [];
   const modal = $('#modal');
 
+  /* ---------- Session pages: add-ons list (moved here from the old sessions page) ---------- */
+  $$('[data-addons]').forEach(el => {
+    const s = SESSIONS.find(x => x.id === el.dataset.addons);
+    if (!s) return;
+    el.innerHTML = (s.addons || []).map(k => {
+      const info = (C.ADDON_INFO || {})[k] || { name: k, note: '' };
+      return `<li><span class="ad-name">${esc(info.name)}</span><span class="ad-price">${showPrices ? esc(addonText(k)) : 'Price on request'}</span>${info.note ? `<small>${esc(info.note)}</small>` : ''}</li>`;
+    }).join('');
+  });
+
   function priceHTML(id) {
     const p = priceOf(id);
     if (!p || !showPrices) return '<span>Price on request</span>';

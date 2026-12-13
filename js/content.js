@@ -7,8 +7,8 @@
   - Add an object entry to the relevant gallery array below with {file: 'images/<folder>/name.jpg', alt: 'Alt text'}
 
   How prices work:
-  - Every number on prices.html comes from PRICES, ADDONS and DEPOSIT_PERCENT below.
-  - SHOW_PRICES: false → prices.html shows "Price on request" instead of numbers.
+  - Every price on the site comes from PRICES, ADDONS and DEPOSIT_PERCENT below.
+  - SHOW_PRICES: false → pages show "Price on request" instead of numbers.
   - LAUNCH_PRICES: true → shows the "Launch prices — limited time" label, the launch
     price, and the regular price struck through. false → shows the regular price only.
 */
@@ -199,7 +199,8 @@ const CONTENT = {
   },
   DEPOSIT_PERCENT: 30,
 
-  // Sessions page (sessions.html): tabs, offer cards and the detail pop-up.
+  // Session data: the "Price & details" pop-up and the Add-ons list on each session page.
+  // (The separate sessions.html page was removed 13 Dec 2026; `tab` and `wide` are no longer shown.)
   // id must match a key in PRICES. images: [card/tab image, pop-up image 1, pop-up image 2].
   // tab: photo for the category card on sessions.html — a wide photo so heads aren't cut — and its crop position.
   // location: where it happens. extras: what is NOT in the price (paid separately).
@@ -262,15 +263,16 @@ const CONTENT = {
       addons: ['studio', 'makeup', 'hair', 'transport']
     }
   ],
-  // Names + notes for the add-on cards on sessions.html (amounts are in ADDONS above)
+  // Names + notes for the "Add-ons" list on each session page (amounts are in ADDONS above;
+  // which add-ons a page shows = that session's `addons` in SESSIONS)
   ADDON_INFO: {
-    studio:        {name: 'Studio rental', note: 'Fashion, Personal Brand, The Red Dress: when the shoot is in a studio. (Muse already includes the studio.)'},
-    makeup:        {name: 'Makeup', note: 'Muse, The Red Dress: professional makeup artist.'},
-    hair:          {name: 'Hair styling', note: 'Muse, The Red Dress: a special hairstyle, planned before the shoot.'},
+    studio:        {name: 'Studio rental', note: 'When the shoot is in a studio.'},
+    makeup:        {name: 'Makeup', note: 'Professional makeup artist.'},
+    hair:          {name: 'Hair styling', note: 'A special hairstyle, planned before the shoot.'},
     extraImage:    {name: 'Extra image', note: 'More favourites from your gallery, fully retouched.'},
-    colourGrading: {name: 'Colour grading in your style', note: 'Personal Brand: a signature colour look for all your images.'},
+    colourGrading: {name: 'Colour grading in your style', note: 'A signature colour look for all your images.'},
     transport:     {name: 'Transport', note: 'Within Metro Vancouver.'},
-    usage:         {name: 'Print & advertising usage', note: 'Fashion: print, advertising or billboard rights.'}
+    usage:         {name: 'Print & advertising usage', note: 'Print, advertising or billboard rights.'}
   }
 };
 

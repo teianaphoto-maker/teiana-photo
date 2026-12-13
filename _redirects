@@ -3,5 +3,7 @@
 /designers           /fashion.html  301
 /for-the-soul.html   /muse.html     301
 /for-the-soul        /muse.html     301
-/prices.html         /sessions.html 301
-/prices              /sessions.html 301
+/prices.html         /index.html    301
+/prices              /index.html    301
+/sessions.html       /index.html    301
+/sessions            /index.html    301
