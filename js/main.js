@@ -26,9 +26,9 @@
     let l = '';
     for (let k = 0; k < 6; k++) { const s = L[k][0], e = cross(L[k], L[(k + 1) % 6]); l += `<line x1="${s[0].toFixed(2)}" y1="${s[1].toFixed(2)}" x2="${e[0].toFixed(2)}" y2="${e[1].toFixed(2)}"/>`; }
     return `<svg viewBox="0 0 100 100" aria-hidden="true">${rim}${l}</svg>`
-      + (birds ? '<img class="ring-birds" src="images/brand/birds.png" alt="" width="911" height="452">' : '');
+      + (birds ? `<img class="ring-birds" src="images/brand/${birds === 'white' ? 'birds-white' : 'birds'}.png" alt="" width="911" height="452">` : '');
   }
-  $$('.ring').forEach(el => { el.innerHTML = ringSVG(el.classList.contains('has-birds')); });
+  $$('.ring').forEach(el => { el.innerHTML = ringSVG(el.classList.contains('has-birds') && (el.classList.contains('white') ? 'white' : true)); });
 
   /* ---------- Giant words: split into letters (for the rise) ---------- */
   $$('.hero-word').forEach(w => {
