@@ -80,6 +80,7 @@ p { margin: 0 0 1em; }
 @keyframes birdsOut { from { opacity: 0; transform: translate(-14%, 18%) scale(.85); } to { opacity: 1; transform: none; } }
 .hero-word .ring, .foot-word .ring { color: var(--gold); }
 .hero-word .ring.white { color: var(--paper); }
+.ring.white .ring-birds { top: -65%; } /* FASHION: birds a bit higher so they don't crowd the letters */
 
 /* Bracket tags that open up inside a headline */
 .tag {
