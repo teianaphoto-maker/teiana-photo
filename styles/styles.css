@@ -79,6 +79,7 @@ p { margin: 0 0 1em; }
 .anim .ring-birds { animation: birdsOut 1.4s var(--ease-out) 1.1s both; }
 @keyframes birdsOut { from { opacity: 0; transform: translate(-14%, 18%) scale(.85); } to { opacity: 1; transform: none; } }
 .hero-word .ring, .foot-word .ring { color: var(--gold); }
+.hero-word .ring.white { color: var(--paper); }
 
 /* Bracket tags that open up inside a headline */
 .tag {
