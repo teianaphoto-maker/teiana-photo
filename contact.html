@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — Teiana Photo, Vancouver Photographer</title>
+  <meta name="description" content="Book a session with Teiana, a Vancouver photographer — fashion, personal brand, Muse and The Red Dress sessions in Metro Vancouver.">
+  <meta name="theme-color" content="#1E1E1E">
+  <link rel="icon" type="image/png" href="images/brand/logo-duo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/styles.css">
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+  <script defer src="js/content.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="Teiana Photo — home">
+        <img class="on-dark" src="images/brand/logo-whitegold.png" alt="Teiana Photo" width="900" height="590">
+        <img class="on-light" src="images/brand/logo-duo.png" alt="" width="900" height="590">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="sessions.html">Sessions &amp; Prices</a>
+        <a href="fashion.html">Fashion</a>
+        <a href="personal-brand.html">Personal Brand</a>
+        <a href="muse.html">Muse</a>
+        <a href="red-dress.html">The Red Dress</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn" href="contact.html">Book a session</a>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero plain" aria-label="Introduction">
+      <div class="hero-inner">
+        <div class="wrap">
+          <div class="hero-copy"><p>Use the form or reach me directly — I reply within 48 hours.</p></div>
+          <h1 class="display hero-word" data-fit>C<span class="ring has-birds" aria-hidden="true"></span>ntact</h1>
+        </div>
+      </div>
+      <div class="cover" aria-hidden="true"></div>
+    </section>
+
+    <section class="section">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <h2 style="font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:26px">Let's plan <br>your session</h2>
+          <ul class="contact-lines">
+            <li><small>Phone</small><a href="tel:+12042950515">204-295-0515</a></li>
+            <li><small>Email</small><a href="mailto:teianaphoto@gmail.com">teianaphoto@gmail.com</a></li>
+            <li><small>Instagram</small><a href="https://instagram.com/teiana.photo" target="_blank" rel="noopener">@teiana.photo</a></li>
+            <li><small>Facebook</small><a href="https://facebook.com/poplavska.tetiana" target="_blank" rel="noopener">poplavska.tetiana</a></li>
+            <li><small>Studio</small><span>Vancouver, BC</span></li>
+          </ul>
+        </div>
+        <form class="form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+          <label>Full name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Session
+            <select name="service">
+              <option data-service="fashion">Fashion</option>
+              <option data-service="personal-brand">Personal Brand</option>
+              <option data-service="muse">Muse</option>
+              <option data-service="red-dress">The Red Dress</option>
+              <option data-service="other">Other</option>
+            </select>
+          </label>
+          <label class="full">Preferred date<input type="date" name="date"></label>
+          <label class="full">Message<textarea name="message" rows="6"></textarea></label>
+          <div class="full"><button class="btn" type="submit">Send enquiry</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h4>Teiana Photo</h4>
+          <p>Portrait, fashion and personal brand photography in Metro Vancouver — with colour you can trust.</p>
+          <nav class="socials" aria-label="Social media" data-social></nav>
+        </div>
+        <div>
+          <h4>Sessions</h4>
+          <ul>
+            <li><a href="fashion.html">Fashion</a></li>
+            <li><a href="personal-brand.html">Personal Brand</a></li>
+            <li><a href="muse.html">Muse</a></li>
+            <li><a href="red-dress.html">The Red Dress</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="sessions.html">Sessions &amp; Prices</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Book a session</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+12042950515">204-295-0515</a></li>
+            <li><a href="mailto:teianaphoto@gmail.com">teianaphoto@gmail.com</a></li>
+            <li><a href="https://instagram.com/teiana.photo" target="_blank" rel="noopener">@teiana.photo</a></li>
+            <li>Vancouver, BC</li>
+          </ul>
+        </div>
+      </div>
+      <span class="display foot-word" data-fit aria-hidden="true">Teiana ph<span class="ring" aria-hidden="true"></span>to</span>
+      <div class="foot-bottom">
+        <span>© <span data-year></span> Teiana Photo</span>
+        <span>Portrait &amp; personal brand photographer · Vancouver, BC</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
