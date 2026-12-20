@@ -282,7 +282,7 @@
   $$('[data-gallery]').forEach(el => {
     const list = ((C.GALLERIES || {})[el.dataset.gallery] || []).slice(0, el.dataset.limit ? +el.dataset.limit : undefined);
     el.innerHTML = list.map((it, i) =>
-      `<button class="g-item reveal" type="button" style="--d:${(i % 3) * 0.1}s" data-i="${i}"><img src="${esc(it.thumb)}" ${it.w ? `width="${it.w}" height="${it.h}"` : ''} alt="${esc(it.alt)}" loading="lazy" decoding="async"></button>`
+      `<button class="g-item reveal" type="button" style="--d:${(i % 3) * 0.1}s${it.w ? `;--r:${(it.w / it.h).toFixed(4)}` : ''}" data-i="${i}"><img src="${esc(it.thumb)}" ${it.w ? `width="${it.w}" height="${it.h}"` : ''} alt="${esc(it.alt)}" loading="lazy" decoding="async"></button>`
     ).join('');
     el.addEventListener('click', e => {
       const b = e.target.closest('.g-item');

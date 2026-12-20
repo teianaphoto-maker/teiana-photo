@@ -403,7 +403,13 @@ body:has(.hero-logo) .site-header:not(.stuck) .brand { visibility: hidden; }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
 
 /* ---------- Galleries + lightbox ---------- */
-.masonry { columns: 3 260px; column-gap: 12px; }
+/* justified rows: every photo in a row has the same height, whole photo shown (width follows its ratio) */
+.masonry { --rowh: 360px; display: flex; flex-wrap: wrap; gap: 12px; }
+.masonry::after { content: ''; flex: 999 1 0; }   /* last row keeps the normal height instead of blowing up */
+.masonry .g-item { flex: var(--r, .667) 1 calc(var(--r, .667) * var(--rowh)); width: auto; aspect-ratio: var(--r, .667); margin: 0; }
+.masonry .g-item img { height: 100%; object-fit: cover; }
+@media (max-width: 900px) { .masonry { --rowh: 260px; gap: 8px; } }
+@media (max-width: 480px) { .masonry { --rowh: 230px; gap: 6px; } }
 .g-item { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; background: var(--ink-soft); cursor: zoom-in; overflow: hidden; break-inside: avoid; position: relative; }
 .g-item img { width: 100%; height: auto; transition: transform 1s var(--ease); }
 .g-item:hover img { transform: scale(1.04); }
