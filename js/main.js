@@ -173,7 +173,7 @@
       ${s.location ? `<p class="loc">${PIN}${esc(s.location)}</p>` : ''}
       ${s.extras && s.extras.length ? `<p class="extra">+ ${esc(s.extras.join(', '))} — extra</p>` : ''}
       <div class="meta"><span class="dur">${CLOCK}${esc(s.duration)}</span>
-        <span class="acts"><a class="btn" href="contact.html?service=${s.id}">Book now</a><button class="more" type="button" data-open="${s.id}">Learn more</button></span></div>
+        <span class="acts"><a class="btn" href="${C.BOOK_URL || 'contact.html?service=' + s.id}" target="_blank" rel="noopener">Book now</a><button class="more" type="button" data-open="${s.id}">Learn more</button></span></div>
     </article>`;
   }
   function addonCard(key, i) {
@@ -236,7 +236,7 @@
         <h4>Ideal for</h4><p>${esc(s.idealFor)}</p>
         <h4>What's included</h4><ul>${s.includes.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
         ${s.extras && s.extras.length ? `<h4>Not included — extra</h4><ul>${s.extras.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
-        <div class="btns"><a class="btn" href="contact.html?service=${s.id}">Book now</a><a class="btn btn--line" href="${s.page}">See portfolio</a></div>
+        <div class="btns"><a class="btn" href="${C.BOOK_URL || 'contact.html?service=' + s.id}" target="_blank" rel="noopener">Book now</a><a class="btn btn--line" href="${s.page}">See portfolio</a></div>
       </div>`;
     modalReturn = from;
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');

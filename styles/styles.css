@@ -456,6 +456,18 @@ body:has(.hero-logo) .site-header:not(.stuck) .brand { visibility: hidden; }
 .form input:focus, .form select:focus, .form textarea:focus { outline: 0; border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(154, 118, 67, .15); }
 .form textarea { resize: vertical; min-height: 140px; }
 .form .hidden { display: none; }
+.paths { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.path { display: flex; flex-direction: column; gap: 14px; padding: clamp(26px, 3.4vw, 44px) clamp(18px, 2.6vw, 36px); }
+.path + .path { border-left: 1px solid var(--line); }
+.path small { font: 500 .7rem/1 var(--sans); letter-spacing: .2em; color: var(--gold-deep); }
+.path h3 { font: 500 clamp(1.8rem, 2.6vw, 2.4rem)/1.05 var(--display); text-transform: uppercase; margin: 0; }
+.path p { margin: 0 0 6px; flex: 1; }
+.path .btns { gap: 8px; }
+.path .btns .btn { padding: 0 18px; }
+.path:first-child { background: var(--ink); color: var(--paper); }
+.path:first-child small { color: var(--gold); }
+.path:first-child .muted { color: var(--muted-dark); }
+@media (max-width: 860px) { .paths { grid-template-columns: 1fr; } .path + .path { border-left: 0; border-top: 1px solid var(--line); } }
 @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .form { grid-template-columns: 1fr; } }
 

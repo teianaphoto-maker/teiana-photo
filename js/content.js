@@ -15,6 +15,8 @@
 const CONTENT = {
   SITE_EMAIL: 'teianaphoto@gmail.com',
   PHONE: '204-295-0515',
+  // Square Appointments online booking page ("Book now" in the price/details pop-ups)
+  BOOK_URL: 'https://app.squareup.com/appointments/book/7dpwdufenxp67y/LT4F6SJK96HPS/start',
   INSTAGRAM: '@teiana.photo',
   FACEBOOK: 'poplavska.tetiana',
   // Social links: hero rail (desktop), mobile menu and every footer.

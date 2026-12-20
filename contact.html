@@ -42,7 +42,7 @@
     <section class="hero plain" aria-label="Introduction">
       <div class="hero-inner">
         <div class="wrap">
-          <div class="hero-copy"><p>Use the form or reach me directly — I reply within 48 hours.</p></div>
+          <div class="hero-copy"><p>Book online in a minute, or send me a message. I reply within 48 hours.</p></div>
           <h1 class="display hero-word" data-fit>C<span class="ring has-birds" aria-hidden="true"></span>ntact</h1>
         </div>
       </div>
@@ -50,6 +50,31 @@
     </section>
 
     <section class="section">
+      <div class="wrap">
+        <div class="paths">
+          <div class="path reveal">
+            <small>01</small>
+            <h3>Book online</h3>
+            <p class="muted">Choose your session, date and time. You get instant confirmation, and a 30% deposit secures your date.</p>
+            <div class="btns"><a class="btn btn--gold" href="https://app.squareup.com/appointments/book/7dpwdufenxp67y/LT4F6SJK96HPS/start" target="_blank" rel="noopener">Book online</a></div>
+          </div>
+          <div class="path reveal" style="--d:.1s">
+            <small>02</small>
+            <h3>Quick message</h3>
+            <p class="muted">Have a question first? Message me wherever is easiest for you.</p>
+            <div class="btns"><a class="btn btn--line" href="https://wa.me/12042950515" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn--line" href="sms:+12042950515">Text</a><a class="btn btn--line" href="https://ig.me/m/teiana.photo" target="_blank" rel="noopener">Instagram</a></div>
+          </div>
+          <div class="path reveal" style="--d:.2s">
+            <small>03</small>
+            <h3>Leave a note</h3>
+            <p class="muted">Prefer email? Just your name, how to reach you and a few words.</p>
+            <div class="btns"><a class="btn btn--line" href="#note">Write a note</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cream" id="note">
       <div class="wrap contact-grid">
         <div class="reveal">
           <h2 style="font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:26px">Let's plan <br>your session</h2>
@@ -61,13 +86,15 @@
             <li><small>Studio</small><span>Vancouver, BC</span></li>
           </ul>
         </div>
-        <form class="form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
-          <input type="hidden" name="form-name" value="contact">
-          <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
-          <label>Full name<input type="text" name="name" autocomplete="name" required></label>
-          <label>Email<input type="email" name="email" autocomplete="email" required></label>
-          <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
-          <label>Session
+        <form class="form reveal" name="contact" method="POST" action="https://formsubmit.co/teianaphoto@gmail.com">
+          <input type="hidden" name="_subject" value="New enquiry from teianaphoto website">
+          <input type="hidden" name="_next" value="https://teianaphoto-maker.github.io/teiana-photo/thank-you.html">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <p class="hidden"><label>Don't fill this out: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+          <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Email or phone<input type="text" name="contact" autocomplete="email" required></label>
+          <label class="full">Session
             <select name="service">
               <option data-service="fashion">Fashion</option>
               <option data-service="personal-brand">Personal Brand</option>
@@ -76,9 +103,8 @@
               <option data-service="other">Other</option>
             </select>
           </label>
-          <label class="full">Preferred date<input type="date" name="date"></label>
-          <label class="full">Message<textarea name="message" rows="6"></textarea></label>
-          <div class="full"><button class="btn" type="submit">Send enquiry</button></div>
+          <label class="full">Message<textarea name="message" rows="5" placeholder="Your idea, preferred dates, questions…"></textarea></label>
+          <div class="full"><button class="btn" type="submit">Send</button></div>
         </form>
       </div>
     </section>
