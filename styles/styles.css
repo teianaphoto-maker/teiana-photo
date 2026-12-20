@@ -408,6 +408,8 @@ body:has(.hero-logo) .site-header:not(.stuck) .brand { visibility: hidden; }
 .masonry::after { content: ''; flex: 999 1 0; }   /* last row keeps the normal height instead of blowing up */
 .masonry .g-item { flex: var(--r, .667) 1 calc(var(--r, .667) * var(--rowh)); width: auto; aspect-ratio: var(--r, .667); margin: 0; }
 .masonry .g-item img { height: 100%; object-fit: cover; }
+.masonry.justified::after { display: none; }
+.masonry.justified .g-item { flex: none; aspect-ratio: auto; }   /* JS sets exact width/height so every row fills the width */
 @media (max-width: 900px) { .masonry { --rowh: 260px; gap: 8px; } }
 @media (max-width: 480px) { .masonry { --rowh: 230px; gap: 6px; } }
 .g-item { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; background: var(--ink-soft); cursor: zoom-in; overflow: hidden; break-inside: avoid; position: relative; }

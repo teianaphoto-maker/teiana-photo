@@ -279,6 +279,38 @@
     lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) showLb(lbIndex + (dx < 0 ? 1 : -1)); x0 = null; });
   }
+  /* Justified gallery with no gaps: split the photos into rows that ALL fill the full width
+     (balanced partition), each row one height, whole photos (width follows each photo's ratio). */
+  function justify(el) {
+    const items = [...el.children], n = items.length;
+    if (!n) return;
+    const W = el.clientWidth, cs = getComputedStyle(el);
+    const g = parseFloat(cs.columnGap) || 12, target = parseFloat(cs.getPropertyValue('--rowh')) || 360;
+    const rs = items.map(b => parseFloat(b.style.getPropertyValue('--r')) || 0.667);
+    const total = rs.reduce((a, b) => a + b, 0);
+    const k = Math.min(n, Math.max(1, Math.round(total * target / W)));
+    // DP: contiguous split into k rows with row ratio sums as equal as possible
+    const pre = [0]; rs.forEach(r => pre.push(pre[pre.length - 1] + r));
+    const ideal = total / k, cost = (i, j) => (pre[j] - pre[i] - ideal) ** 2;
+    const D = Array.from({ length: k + 1 }, () => new Array(n + 1).fill(Infinity)), P = D.map(r => r.map(() => 0));
+    D[0][0] = 0;
+    for (let r = 1; r <= k; r++) for (let j = r; j <= n; j++) for (let i = r - 1; i < j; i++) {
+      const v = D[r - 1][i] + cost(i, j); if (v < D[r][j]) { D[r][j] = v; P[r][j] = i; }
+    }
+    const cuts = []; for (let r = k, j = n; r > 0; r--) { cuts.unshift([P[r][j], j]); j = P[r][j]; }
+    el.classList.add('justified');
+    cuts.forEach(([a, b]) => {
+      const rowW = W - g * (b - a - 1) - 0.5, h = rowW / (pre[b] - pre[a]);
+      let used = 0;
+      for (let i = a; i < b; i++) {
+        const w = i === b - 1 ? rowW - used : Math.floor(rs[i] * h);
+        used += w; items[i].style.width = w + 'px'; items[i].style.height = h + 'px';
+      }
+    });
+  }
+  const justifyAll = () => $$('.masonry[data-gallery]').forEach(justify);
+  let jT; window.addEventListener('resize', () => { clearTimeout(jT); jT = setTimeout(justifyAll, 120); });
+
   $$('[data-gallery]').forEach(el => {
     const list = ((C.GALLERIES || {})[el.dataset.gallery] || []).slice(0, el.dataset.limit ? +el.dataset.limit : undefined);
     el.innerHTML = list.map((it, i) =>
@@ -292,6 +324,7 @@
       $('.lb-close', lb).focus();
     });
   });
+  justifyAll();
 
   /* ---------- Reveal + bracket tags opening ---------- */
   const watch = $$('.reveal, .statement, [data-open-tags]');
