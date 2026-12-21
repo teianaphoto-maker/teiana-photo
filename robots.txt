@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you.html
+
+Sitemap: https://teianaphoto-maker.github.io/teiana-photo/sitemap.xml
