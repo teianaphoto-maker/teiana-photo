@@ -132,6 +132,32 @@
   const svcParam = new URLSearchParams(location.search).get('service');
   if (svcParam) { const o = $(`option[data-service="${svcParam}"]`); if (o) o.selected = true; }
 
+  /* ---------- Contact form: send in the background (Web3Forms), stay on the page ---------- */
+  $$('form[data-web3]').forEach(form => {
+    const status = form.querySelector('.form-status'), btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      delete data.redirect;
+      if (data.botcheck) return;
+      if (/@/.test(data.contact || '')) data.email = data.contact.trim();   // lets her press Reply in Gmail
+      btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = ''; status.className = 'form-status';
+      try {
+        const r = await fetch(form.action, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data)});
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || j.success === false) throw new Error(j.message || r.status);
+        form.reset();
+        status.classList.add('ok');
+        status.textContent = 'Thank you! Your message is on its way — I reply within 48 hours.';
+        btn.textContent = 'Sent';
+      } catch (err) {
+        status.classList.add('err');
+        status.innerHTML = 'Sorry, the message didn’t go through. Please try again, or text me at <a href="sms:+12042950515">204-295-0515</a>.';
+        btn.disabled = false; btn.textContent = 'Send';
+      }
+    });
+  });
+
   /* ---------- Session icons ---------- */
   const SICON = {
     'fashion': '<svg viewBox="0 0 48 48"><path d="M20.5 11a3.5 3.5 0 1 1 3.5 3.5v4"/><path d="M24 18.5 5.8 32.3c-1 .8-.5 2.2.8 2.2h34.8c1.3 0 1.8-1.4.8-2.2L24 18.5Z"/></svg>',
