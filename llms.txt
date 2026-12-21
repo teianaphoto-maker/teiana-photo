@@ -2,7 +2,7 @@
 
 > Portrait, personal brand, fashion and boudoir-inspired photography in Metro Vancouver, BC (based in New Westminster), by Tetiana Poplavska — photographer and colour specialist with 15+ years of retouching and 4+ years of professional colour management.
 
-- Website: https://teianaphoto-maker.github.io/teiana-photo/
+- Website: https://teianaphoto.ca/
 - Book online (instant confirmation, 30% deposit): https://app.squareup.com/appointments/book/7dpwdufenxp67y/LT4F6SJK96HPS/start
 - Phone / text / WhatsApp: +1 204-295-0515
 - Email: teianaphoto@gmail.com
@@ -12,10 +12,10 @@
 
 ## Sessions
 
-- [Fashion & Lookbook Photography](https://teianaphoto-maker.github.io/teiana-photo/fashion.html): CA$599 per hour. Lookbooks, campaigns and e-commerce imagery for designers and boutiques, with colour true to the fabric.
-- [Personal Brand Photography](https://teianaphoto-maker.github.io/teiana-photo/personal-brand.html): CA$299 per hour. One hour outdoors or at your location: 30 ready photos and 3 short videos for experts, creators and small business owners.
-- [Muse — Boudoir-Inspired Portrait Session](https://teianaphoto-maker.github.io/teiana-photo/muse.html): CA$499 per hour. Sensual, artistic, boudoir-inspired portraits in a private studio (studio rental included), 20 retouched images.
-- [The Red Dress — Signature Portrait Session](https://teianaphoto-maker.github.io/teiana-photo/red-dress.html): CA$349 per hour. A cinematic signature session built around one iconic red dress (sizes XS–XL), 20 retouched images.
+- [Fashion & Lookbook Photography](https://teianaphoto.ca/fashion.html): CA$599 per hour. Lookbooks, campaigns and e-commerce imagery for designers and boutiques, with colour true to the fabric.
+- [Personal Brand Photography](https://teianaphoto.ca/personal-brand.html): CA$299 per hour. One hour outdoors or at your location: 30 ready photos and 3 short videos for experts, creators and small business owners.
+- [Muse — Boudoir-Inspired Portrait Session](https://teianaphoto.ca/muse.html): CA$499 per hour. Sensual, artistic, boudoir-inspired portraits in a private studio (studio rental included), 20 retouched images.
+- [The Red Dress — Signature Portrait Session](https://teianaphoto.ca/red-dress.html): CA$349 per hour. A cinematic signature session built around one iconic red dress (sizes XS–XL), 20 retouched images.
 
 ## Booking terms
 
@@ -31,5 +31,5 @@
 
 ## Pages
 
-- [About Tetiana](https://teianaphoto-maker.github.io/teiana-photo/about.html)
-- [Contact](https://teianaphoto-maker.github.io/teiana-photo/contact.html)
+- [About Tetiana](https://teianaphoto.ca/about.html)
+- [Contact](https://teianaphoto.ca/contact.html)
